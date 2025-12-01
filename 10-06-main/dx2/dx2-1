@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Maior Número de Vezes que a Música Foi Tocada</title>
+</head>
+<body>
+  <h1>Maior Número de Vezes que a Música Foi Tocada</h1>
+
+  <label for="inputMusicas">Entrada (número de músicas e a quantidade de vezes que cada música foi tocada): </label>
+  <input type="text" id="inputMusicas" placeholder="Digite os números separados por espaço">
+  
+  <button onclick="encontrarMaior()">Encontrar Maior</button>
+
+  <h2>Resultado: <span id="resultado"></span></h2>
+
+  <script>
+    function encontrarMaior() {
+      // Obtemos os valores inseridos e convertemos para um array de inteiros
+      const entradas = document.getElementById('inputMusicas').value.trim().split(' ').map(Number);
+      
+      // Encontramos o maior valor da lista
+      const maiorValor = Math.max(...entradas);
+      
+      // Exibimos o resultado
+      document.getElementById('resultado').textContent = maiorValor;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Melhor Aluno</title>
+</head>
+<body>
+  <h1>Melhor Aluno</h1>
+
+  <label for="inputAlunos">Entrada (alunos e notas): </label>
+  <input type="text" id="inputAlunos" placeholder="Digite o número de alunos e suas notas">
+
+  <button onclick="encontrarMelhorAluno()">Encontrar Melhor Aluno</button>
+
+  <h2>Resultado: <span id="resultado"></span></h2>
+
+  <script>
+    function encontrarMelhorAluno() {
+      const entrada = document.getElementById('inputAlunos').value.trim().split('\n');
+      const n = parseInt(entrada[0]); // Número de alunos
+      let melhorNota = -Infinity;
+      let melhorAluno = "";
+
+      for (let i = 1; i <= n; i++) {
+        const [nome, nota] = entrada[i].split(" ");
+        const notaNum = parseFloat(nota);
+        if (notaNum > melhorNota) {
+          melhorNota = notaNum;
+          melhorAluno = nome;
+        }
+      }
+
+      document.getElementById('resultado').textContent = melhorAluno;
+    }
+  </script>
+</body>
+</html>
